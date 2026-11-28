@@ -16,7 +16,7 @@ def run_cli(*args, env=None):
 
 
 def test_help_and_version():
-    assert "Ctrl+Space" in run_cli("--help").stdout
+    assert "Super+Space" in run_cli("--help").stdout
     assert run_cli("--version").stdout.strip() == "0.1.0"
 
 

@@ -1,6 +1,6 @@
 """Hands-free conversation translator (Translate mode).
 
-Ctrl+Space starts a session: it shows and says "Ready, go ahead. / Listo, adelante.", then keeps
+Super+Space (or Space in the window) starts a session: it shows and says "Ready, go ahead. / Listo, adelante.", then keeps
 listening. Each time someone finishes a sentence (about 0.8 s of quiet) it works out whether it was
 English or Spanish, translates it to the other language, shows both on screen and speaks the
 translation. The microphone is off while it speaks (there is no echo cancelling), then it listens
@@ -11,7 +11,7 @@ after ~0.3 s of quiet, while still listening. If the person keeps talking that e
 away; if the quiet reaches 0.8 s the audio is byte-for-byte the same, so the early result is used.
 
 Keys during a session:
-  Ctrl+Space          end the session
+  Super+Space (or Space) end the session
   Esc while speaking  stop the speech only; the session keeps listening
   Esc otherwise       end the session
   ~2 minutes with nobody talking ends it by itself (translate_idle_timeout_s).
@@ -27,7 +27,7 @@ from .translate import check_translation
 from .vad import RATE, Endpointer, write_pcm_wav
 
 SESSION_DEFAULTS = {
-    "translate_conversation": True,     # Ctrl+Space in Translate starts a hands-free session
+    "translate_conversation": True,     # Super+Space in Translate starts a hands-free session
     "translate_idle_timeout_s": 120,    # end the session after this long with no speech
     "translate_unload_llm": True,       # free the Field Tech model's RAM when a session starts
     "translate_ready_prompt": True,     # say "Ready, go ahead. / Listo, adelante." at the start

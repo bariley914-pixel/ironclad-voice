@@ -15,7 +15,10 @@ from pathlib import Path
 
 if "/usr/lib/python3/dist-packages" not in sys.path:
     sys.path.append("/usr/lib/python3/dist-packages")
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:  # no Pillow: the map view still starts; offline PNG rendering is then unavailable
+    Image = ImageDraw = ImageFont = None
 
 
 # --------------------------------------------------------- PMTiles v3 Z/X/Y -> TileID (Hilbert curve)

@@ -1,4 +1,4 @@
-"""The four modes. Each handler takes (text, lang) and returns a Response.
+"""The modes. Each handler takes (text, lang) and returns a Response.
 Handlers never execute shell commands; Coding only proposes one."""
 import os
 import re

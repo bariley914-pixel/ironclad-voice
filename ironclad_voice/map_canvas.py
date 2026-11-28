@@ -2,13 +2,13 @@
 
 Embedded directly inside the Tkinter dialog box when 'Maps' mode is active.
 Fixes high-zoom detail loss in three ways:
-  1. Instant Parent-Tile Overzoom (PIL): If a high-zoom tile (Z6..Z16) is not yet in
+  1. Instant Parent-Tile Overzoom (PIL): If a high-zoom tile (Z6..Z15) is not yet in
      ~/OfflineLibrary/maps/topo-tiles.sqlite, immediately crops and scales the nearest
      cached parent tile so the terrain map never disappears when zooming in.
-  2. Live Background Tile Fetching & Permanent Caching: Whenever connected (Spectrum/Starlink),
-     background threads automatically fetch the sharp high-zoom topographic/street PNG tiles
-     (OpenTopoMap + OSM fallback) for the current viewport, store them permanently in
-     topo-tiles.sqlite for offline bug-out use, and refresh the canvas live.
+  2. Optional live tile fetching & caching: when map_online_tile_urls is set in the config
+     (empty by default, so the map is fully offline), background threads fetch the high-zoom
+     PNG tiles for the current viewport, keep them in topo-tiles.sqlite for later offline use,
+     and refresh the canvas live.
   3. One-Click 'Cache Area Offline' Button: Pre-downloads surrounding high-detail zoom levels
      into topo-tiles.sqlite for the area currently on screen.
 """
@@ -546,7 +546,7 @@ class TopographicMapCanvas(tk.Frame):
         elev_m = estimate_elevation_m(lat, lon)
         elev_ft = int(elev_m * 3.28084)
         self.coord_lbl.configure(
-            text=f"Cursor GPS: {lat:.4f}° N, {lon:.4f}° W   |   Elev: {elev_ft:,} ft ({elev_m:,} m)   |   Zoom: Z{self.zoom}"
+            text=f"Cursor GPS: {lat:.4f}° N, {lon:.4f}° W   |   Est. elev: {elev_ft:,} ft ({elev_m:,} m)   |   Zoom: Z{self.zoom}"
         )
 
     def _ll_to_screen(self, lat, lon, cx, cy, w, h):
@@ -603,7 +603,7 @@ class TopographicMapCanvas(tk.Frame):
         if self._selected_place:
             sp = self._selected_place
             ft = int(sp["elev_m"] * 3.28084)
-            info = f"{sp['name']}\nGPS: {sp['lat']:.4f}, {sp['lon']:.4f}  |  Elev: {ft:,} ft ({sp['elev_m']} m)\nRoutes: {sp.get('routes', 'N/A')}"
+            info = f"{sp['name']}\nGPS: {sp['lat']:.4f}, {sp['lon']:.4f}  |  Est. elev: {ft:,} ft ({sp['elev_m']} m)\nRoutes: {sp.get('routes', 'N/A')}"
             c.create_rectangle(14, h - 78, 430, h - 14, fill="#111418", outline="#00a896", width=2)
             c.create_text(24, h - 46, text=info, anchor="w", fill="#f2f2f2", font=("DejaVu Sans", 9, "bold"))
 

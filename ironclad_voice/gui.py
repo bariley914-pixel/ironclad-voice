@@ -1,6 +1,6 @@
 """Tkinter window. Keyboard + mouse only (touchscreen is disabled on the reference machine).
 
-Global keys (Ctrl+Space, Alt+1..4, Alt+Esc) come from XFCE shortcuts through the
+Global keys (Super+Space, Super+1..4, Super+Escape) come from XFCE shortcuts through the
 control socket. Inside the window: Space toggles, 1-5 switch modes, Esc cancels or hides,
 Ctrl+Q quits, Enter confirms a pending command."""
 import queue
@@ -73,7 +73,7 @@ class App:
             self.mode_btns[m] = b
         self.legend_lbl = tk.Label(
             modes,
-            text="Ctrl+T: type · Ctrl+Space: listen (Translate: start/end conversation) · 1-5: modes · "
+            text="Ctrl+T: type · Space: listen (Translate: start/end conversation) · 1-5: modes · "
                  "Esc: stop speech / cancel / hide · Enter: send",
             font=("DejaVu Sans", 10), bg=BG, fg=DIM, anchor="center", justify="center",
         )

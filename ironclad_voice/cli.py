@@ -2,9 +2,9 @@
 
   ironclad-voice                   start the window (or raise it if already running)
   ironclad-voice run --background  start hidden in background for systemd/autostart
-  ironclad-voice toggle            start/stop listening      (XFCE: Ctrl+Space)
-  ironclad-voice mode 1..4         translate|fieldtech|coding|emergency (Alt+1..4)
-  ironclad-voice cancel            stop speaking / cancel    (Alt+Escape)
+  ironclad-voice toggle            start/stop listening      (XFCE: Super+Space)
+  ironclad-voice mode 1..4         translate|fieldtech|coding|emergency (Super+1..4)
+  ironclad-voice cancel            stop speaking / cancel    (Super+Escape)
   ironclad-voice confirm           run the pending command (same as Enter in the window)
   ironclad-voice emergency         switch to Emergency and start listening
   ironclad-voice status | quit | show | hide
@@ -88,7 +88,7 @@ def selftest(cfg=None):
         row("python3-tk", False, "sudo apt install python3-tk")
     zl = c["zims"]
     row("library catalog.json", bool(zl.catalog), expand(cfg.get("catalog_path", "")) if zl.catalog
-        else "run: offline-ask catalog")
+        else "not found: see the README (catalog.json)")
     row("kiwix-serve (routed search)", zl.retriever() is not None, cfg.get("kiwix_url", "") if zl.retriever()
         else "systemctl --user start kiwix-serve")
     try:

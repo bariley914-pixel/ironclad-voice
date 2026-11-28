@@ -23,7 +23,7 @@ HF_WHISPER="https://huggingface.co/ggerganov/whisper.cpp/resolve/main"
 HF_PIPER="https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
 ARGOS_EN_ES="https://argos-net.com/v1/translate-en_es-1_0.argosmodel"
 ARGOS_ES_EN="https://argos-net.com/v1/translate-es_en-1_9.argosmodel"
-APT_PKGS=(git build-essential cmake ffmpeg alsa-utils pipx python3-venv python3-tk poppler-utils curl)
+APT_PKGS=(git build-essential cmake ffmpeg alsa-utils pipx python3-venv python3-tk python3-pil poppler-utils curl)
 BUILD_JOBS=4
 
 say()  { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }

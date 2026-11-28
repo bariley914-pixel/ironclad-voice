@@ -2,7 +2,7 @@
 once per session instead of once per sentence (~0.2 s saved on every whisper pass).
 
 Only ever listens on 127.0.0.1, on a free port in 8178-8199 (8080 is kiwix-serve). It is started
-when a conversation starts and stopped when it ends, which gives its ~200 MB back. If it cannot
+when a conversation starts and (unless whisper_resident is on) stopped when it ends, which gives its ~200 MB back. If it cannot
 start, callers fall back to running whisper-cli per sentence as before.
 
 Flash attention is OFF in the server (-nfa): with it on, a short clip after a longer one gives

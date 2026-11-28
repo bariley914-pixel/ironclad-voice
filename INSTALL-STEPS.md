@@ -4,7 +4,7 @@ Do this at home on Wi-Fi, logged in to the XFCE desktop as your own user, in one
 Paste **one** command, wait for it to finish, then paste the next. If a step fails, just paste
 that same step again: every step skips work that's already done and resumes downloads.
 
-Before step 1, `ironclad-voice.tar.gz` needs to be in `~/Downloads` (Grok Bot copies it there).
+Before step 1, `ironclad-voice.tar.gz` needs to be in `~/Downloads`.
 
 Sizes are **estimates** unless marked *measured*. The total download is about **1.4 to 1.6 GB**,
 and the install takes about **2.5 GB** of disk.

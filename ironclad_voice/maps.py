@@ -1,8 +1,8 @@
 """Offline Maps & Gazetteer handler for IRONCLAD Voice (US Lower 48 + Mexico).
 
-Searches local map packs (.pmtiles, .mbtiles, .osm.pbf, .gpx) in ~/OfflineLibrary/maps,
-looks up offline coordinates/elevations/highways from the built-in US & Mexico gazetteer
-(plus ~/OfflineLibrary/maps/gazetteer.json if present), and can open the local map viewer.
+Lists the map packs installed in ~/OfflineLibrary/maps (.pmtiles, .mbtiles, .osm.pbf, .gpx, by file
+name; the packs are not opened here), and looks up offline coordinates, elevations and highways in the
+built-in US & Mexico gazetteer (plus ~/OfflineLibrary/maps/gazetteer.json if present).
 """
 import json
 import math
@@ -185,7 +185,7 @@ class OfflineMaps:
             if packs:
                 disp += "\n• Map packs: " + ", ".join(packs[:4])
             else:
-                disp += "\n• Map packs: Base gazetteer active. Run ~/OfflineLibrary/maps/download-us-mexico-maps.sh to download full US + Mexico street tiles."
+                disp += "\n• Map packs: Base gazetteer active. Full US + Mexico street tiles are not installed; copy map packs into ~/OfflineLibrary/maps."
             return disp, spk
 
         # General status if no specific city matched
@@ -196,10 +196,10 @@ class OfflineMaps:
             return f"Installed offline map packs:\n{pack_str}", "Offline map packs are ready."
         if lang == "es":
             return ("Índice base de EE. UU. y México activo (coordenadas y carreteras).\n"
-                    "Los mapas detallados de calles (12 GB) aún no están descargados.\n"
-                    "Ejecute ~/OfflineLibrary/maps/download-us-mexico-maps.sh cuando quiera descargarlos."), \
+                    "Los mapas detallados de calles (12 GB) aún no están instalados.\n"
+                    "Copie los paquetes de mapas en ~/OfflineLibrary/maps cuando los tenga."), \
                    "El índice de coordenadas de Estados Unidos y México está activo. Los mapas detallados de calles están listos para descargarse."
         return ("US Lower 48 & Mexico coordinate/highway index is active.\n"
-                "Full street map tiles (~12 GB) are not downloaded yet.\n"
-                "Run ~/OfflineLibrary/maps/download-us-mexico-maps.sh whenever you want to download them."), \
+                "Full street map tiles (~12 GB) are not installed yet.\n"
+                "Copy map packs into ~/OfflineLibrary/maps whenever you have them."), \
                "The US and Mexico coordinate index is active. Full street map tiles are ready to download whenever you want them."

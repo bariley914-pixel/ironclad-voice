@@ -2,27 +2,30 @@
 
 An offline English/Spanish voice assistant for a Dell Latitude 7414 Rugged Extreme (reference machine),
 Linux Mint 22.3 XFCE, i7-6600U 2C/4T, 32 GB RAM). It needs no network at runtime. The only socket it
-opens is a private Unix socket, and the only thing it talks to is the existing Ollama on
-`127.0.0.1:11434` (the code refuses any other host).
+opens is a private Unix socket. It talks only to loopback services on this machine: Ollama on
+`127.0.0.1:11434`, and kiwix-serve (`127.0.0.1:8080`) and whisper-server (127.0.0.1, ports 8178-8199) when
+they are running. The code refuses any other host.
 
 **Install:** follow [INSTALL-STEPS.md](INSTALL-STEPS.md) (numbered single commands), or run `./install.sh all`.
+Before the first use, pull the two Ollama models the defaults use: `ollama pull qwen2.5:1.5b` and
+`ollama pull nomic-embed-text`.
 
 ## What it does
 | Mode | Key | You say | It does |
 |------|-----|---------|---------|
-| Translate | Alt+1 | anything in English or Spanish | Hands-free conversation: Ctrl+Space starts it, then each turn is heard, translated to the other language with Argos, shown in a chat view and spoken with Piper (see below) |
-| Field Tech | Super+2 | "R-404A pressure at 35 degrees", "conveyor VFD fault OC1" | Searches `~/OfflineLibrary` (PDF/text index plus Kiwix ZIMs), summarizes with qwen2.5-coder:3b, cites the source, and speaks it |
+| Translate | Super+1 | anything in English or Spanish | Hands-free conversation: Super+Space starts it, then each turn is heard, translated to the other language with Argos, shown in a chat view and spoken with Piper (see below) |
+| Field Tech | Super+2 | "R-404A pressure at 35 degrees", "conveyor VFD fault OC1" | Searches `~/OfflineLibrary` (PDF/text index plus Kiwix ZIMs), summarizes with qwen2.5:1.5b, cites the source, and speaks it |
 | Coding | Super+3 | "find files bigger than a gig" | Gets a command from `ask-cmd` (or from Ollama directly) and shows it. It **never auto-runs**: say "run it" / "ejecútalo" or press Enter |
 | Emergency | Super+4 or the red button | "he's bleeding", "no respira", "ask where it hurts" | No LLM, for speed. Built-in bilingual first-aid steps, then WikiMed passages read directly, plus set phrases spoken in the other language |
 
 - **Listening:** Super+Space toggles recording (beep and red LISTENING bar). On stop, whisper.cpp
   transcribes and detects English or Spanish, and the answer comes back in the language you spoke.
-- **Hands-free Translate (conversation):** in Translate mode, Ctrl+Space starts a session. It shows and
+- **Hands-free Translate (conversation):** in Translate mode, Super+Space (or Space in the window) starts a session. It shows and
   says "Ready, go ahead. / Listo, adelante." and then listens by itself: when someone stops talking
   (~0.8 s of quiet) it detects English or Spanish, translates to the other language, shows the turn
   (what it heard small, the translation large; English speaker left/blue, Spanish speaker right/orange)
   and speaks it. The mic is off while it speaks, then it listens again (beep + "Listening / Escuchando").
-  - **Ctrl+Space** again ends the session. **Esc while it is speaking** stops the speech only and it keeps
+  - **Super+Space** (or Space) again ends the session. **Esc while it is speaking** stops the speech only and it keeps
     listening; **Esc while listening** ends the session. Two minutes with nobody talking ends it too.
   - A translation that is far longer than what was said, or loops, is shown with "?" and it says
     "Please repeat" / "Repita, por favor" to the speaker instead of reading it out.
@@ -39,6 +42,8 @@ opens is a private Unix socket, and the only thing it talks to is the existing O
     can trigger it, and there is no echo cancelling. Tune with the `vad_*` and `translate_*` keys in
     `~/.config/ironclad-voice/config.json` (defaults in `config.py`). Set `translate_conversation`
     to false to go back to push-to-talk translate.
+  - Each turn is also appended to `~/.local/share/ironclad-voice/translate.log` (what was heard, the
+    translation and the direction). Set `"translate_log": ""` in the config to stop that.
 - **Emergency phrase board:** in Emergency mode, the window shows 22 buttons (¿Está herido?, ¿Dónde le duele?, …).
   Click one and it speaks the Spanish phrase out loud.
 - **Cancel:** Super+Esc (global) or Esc (in the window) stops speech, recording and any pending command.
@@ -51,6 +56,9 @@ Map mode can show where you are, using the Magellan RoadMate 1430 (IroncladGo) a
 3. Map view: **GPS** button centres on you and follows (drag to stop following); the bottom bar shows fix/satellites.
    Maps voice: "where am I" / "¿dónde estoy?" gives coordinates, nearest city, distance and direction.
 4. Tap **STOP** on the RoadMate to get its drives back. Config keys: `gps_enabled`, `gps_port` ("auto" or a /dev path), `gps_usb_ids`, `gps_stale_s`.
+
+The first-aid cards in `ironclad_voice/phrases.py` are unreviewed drafts. They are not medical advice:
+have a qualified person review them before anyone relies on them.
 
 ## Layout
 ```
@@ -130,3 +138,8 @@ for example `"start_mode": "emergency"`, `"font_size": 32`, or `"coding_backend"
 ```
 python3 -m pytest -q tests        # no models, mic or Ollama needed
 ```
+
+## License
+MIT, see [LICENSE](LICENSE). The third-party components this app uses keep their own licences: whisper.cpp,
+Piper, Argos Translate, Ollama and Kiwix are installed from their publishers, and the speech, voice and
+language-pack files that `install.sh` downloads are not redistributed in this repository.

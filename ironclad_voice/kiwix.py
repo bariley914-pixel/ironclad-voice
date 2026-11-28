@@ -1,7 +1,7 @@
 """Routed, passage-level retrieval over the IRONCLAD offline library.
 
-Vendored copy of ~/.local/share/offline-ask/offline_library.py (stdlib only) so the voice app
-and offline-ask search the books the same way. Keep the two in sync.
+Shares its book-search code with the offline-ask project (standard library only), so both
+search the books the same way. The copy here must be kept in sync with that project.
 
 Sources it searches, all on this laptop:
   * kiwix-serve on 127.0.0.1 (loopback only) for ZIMs that have a full-text index

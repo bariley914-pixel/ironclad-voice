@@ -130,7 +130,7 @@ def _thermal_summary():
 
     parts = []
     if fan_rpm is not None:
-        parts.append(f"Fan is running at {fan_rpm} RPM with 100% override active.")
+        parts.append(f"Fan is running at {fan_rpm} RPM.")
     else:
         parts.append("Fan sensor unavailable.")
     if cpu_temp is not None:
@@ -222,7 +222,7 @@ def _time_summary():
 def _vault_summary():
     has_vault = VAULT_FILE.exists()
     tpm_hw = pathlib.Path('/sys/class/tpm/tpm0/tpm_version_major')
-    tpm_status = "software key fallback (TPM 1.2 disabled in BIOS)"
+    tpm_status = "software key fallback (no active hardware TPM found)"
     if tpm_hw.exists():
         try:
             act = pathlib.Path('/sys/class/tpm/tpm0/active').read_text().strip()

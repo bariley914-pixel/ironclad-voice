@@ -1,8 +1,8 @@
 """Built-in bilingual emergency content. Works with no models and no library.
 
 These are short, standard lay first-aid reminders (in the style of Red Cross / AHA
-public guidance), not medical training. Every card starts by telling you to call 911
-when it is serious.
+public guidance). They are unreviewed drafts, not medical training or advice; a qualified person
+should review them before anyone relies on them. Serious cards tell you to call 911 first.
 """
 from .lang import norm
 
