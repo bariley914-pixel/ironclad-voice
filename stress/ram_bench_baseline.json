@@ -1,0 +1,35 @@
+{
+  "when": "2026-11-23 21:52",
+  "mem_total_gb": 31.2,
+  "stt": {
+    "clips": 5,
+    "cold_cli_ms": 2026,
+    "resident_server_ms": 1444,
+    "server_start_ms": 558,
+    "server_rss_mb": 600.3,
+    "model": "ggml-small.bin"
+  },
+  "ollama": {
+    "model": "qwen2.5:1.5b",
+    "embed_model": "nomic-embed-text",
+    "llm_first_token_cold_ms": 7811,
+    "llm_first_token_warm_ms": 288,
+    "embed_cold_ms": 1064,
+    "embed_warm_ms": 60
+  },
+  "fieldtech": {
+    "questions": 3,
+    "answer_cold_ms": 22185,
+    "answer_warm_ms": 2708,
+    "cold_each": [
+      22799,
+      22185,
+      20514
+    ],
+    "warm_each": [
+      2708,
+      2130,
+      3924
+    ]
+  }
+}

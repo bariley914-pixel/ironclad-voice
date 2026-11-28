@@ -1,0 +1,11 @@
+{
+  "start_mode": "translate",
+  "font_size": 28,
+  "llm_model": "qwen2.5-coder:3b",
+  "embed_model": "nomic-embed-text",
+  "library_dir": "~/OfflineLibrary",
+  "coding_backend": "ask-cmd",
+  "audio_device": "default",
+  "max_record_seconds": 60,
+  "whisper_threads": 4
+}

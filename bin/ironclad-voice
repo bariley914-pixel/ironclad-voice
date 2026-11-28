@@ -1,0 +1,7 @@
+#!/bin/sh
+# Launcher installed to ~/.local/bin/ironclad-voice
+APP="$HOME/.local/share/ironclad-voice"
+export PYTHONPATH="$APP/app${PYTHONPATH:+:$PYTHONPATH}"
+# Belt and braces: nothing in this app should ever reach the internet at runtime.
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ARGOS_STANZA_AVAILABLE=0
+exec "$APP/venv/bin/python" -m ironclad_voice "$@"

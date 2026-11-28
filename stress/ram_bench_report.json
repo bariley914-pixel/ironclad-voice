@@ -1,0 +1,124 @@
+{
+  "when": "2026-11-23 22:04",
+  "mem_total_gb": 31.2,
+  "stt": {
+    "clips": 5,
+    "cold_cli_ms": 2171,
+    "resident_server_ms": 1696,
+    "server_start_ms": 1113,
+    "server_rss_mb": 600.4,
+    "model": "ggml-small.bin"
+  },
+  "ollama": {
+    "model": "qwen2.5:1.5b",
+    "embed_model": "nomic-embed-text",
+    "llm_first_token_cold_ms": 7096,
+    "llm_first_token_warm_ms": 287,
+    "embed_cold_ms": 700,
+    "embed_warm_ms": 61
+  },
+  "fieldtech": {
+    "questions": 3,
+    "answer_cold_ms": 18486,
+    "answer_warm_ms": 3282,
+    "cold_each": [
+      19216,
+      18486,
+      18087
+    ],
+    "warm_each": [
+      3282,
+      1873,
+      3459
+    ]
+  },
+  "scenario": {
+    "rounds": 2,
+    "median": {
+      "old_8gb": {
+        "first_question": {
+          "stt_ms": 1778,
+          "first_sentence_ms": 15566,
+          "done_ms": 15566
+        },
+        "after_translate": {
+          "stt_ms": 1806,
+          "first_sentence_ms": 19592,
+          "done_ms": 19592
+        },
+        "startup_warm_ms": 7378
+      },
+      "new_32gb": {
+        "first_question": {
+          "stt_ms": 1302,
+          "first_sentence_ms": 18576,
+          "done_ms": 18576
+        },
+        "after_translate": {
+          "stt_ms": 1524,
+          "first_sentence_ms": 12969,
+          "done_ms": 12969
+        },
+        "startup_warm_ms": 8129
+      }
+    },
+    "runs": {
+      "old_8gb": [
+        {
+          "startup_warm_ms": 7444,
+          "first_question": {
+            "stt_ms": 1769,
+            "first_sentence_ms": 15455,
+            "done_ms": 15455
+          },
+          "after_translate": {
+            "stt_ms": 1795,
+            "first_sentence_ms": 19540,
+            "done_ms": 19540
+          }
+        },
+        {
+          "startup_warm_ms": 7312,
+          "first_question": {
+            "stt_ms": 1786,
+            "first_sentence_ms": 15678,
+            "done_ms": 15678
+          },
+          "after_translate": {
+            "stt_ms": 1818,
+            "first_sentence_ms": 19643,
+            "done_ms": 19643
+          }
+        }
+      ],
+      "new_32gb": [
+        {
+          "startup_warm_ms": 8103,
+          "first_question": {
+            "stt_ms": 1292,
+            "first_sentence_ms": 18628,
+            "done_ms": 18628
+          },
+          "after_translate": {
+            "stt_ms": 1532,
+            "first_sentence_ms": 13009,
+            "done_ms": 13009
+          }
+        },
+        {
+          "startup_warm_ms": 8155,
+          "first_question": {
+            "stt_ms": 1312,
+            "first_sentence_ms": 18523,
+            "done_ms": 18523
+          },
+          "after_translate": {
+            "stt_ms": 1517,
+            "first_sentence_ms": 12929,
+            "done_ms": 12929
+          }
+        }
+      ]
+    }
+  }
+}

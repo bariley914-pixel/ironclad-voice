@@ -1,0 +1,63 @@
+diff --git a/src/whisper.cpp b/src/whisper.cpp
+index 1675f33..53862a8 100644
+--- a/src/whisper.cpp
++++ b/src/whisper.cpp
+@@ -4231,6 +4231,16 @@ static int whisper_lang_auto_detect_internal(
+         }
+     }
+ 
++    if (getenv("ICV_EN_ES_ONLY") != nullptr) {
++        const int id_en = whisper_lang_id("en");
++        const int id_es = whisper_lang_id("es");
++        for (const auto & prob : logits_id) {
++            if (prob.second == id_en || prob.second == id_es) {
++                return prob.second;
++            }
++        }
++    }
++
+     return logits_id[0].second;
+ }
+ 
+@@ -6989,6 +6999,14 @@ int whisper_full_with_state(
+         }
+     }
+ 
++    // overwrite audio_ctx before auto-detect so language detection also benefits from smaller audio_ctx
++    if (params.audio_ctx > whisper_n_audio_ctx(ctx)) {
++        WHISPER_LOG_ERROR("%s: audio_ctx is larger than the maximum allowed (%d > %d)\n", __func__, params.audio_ctx, whisper_n_audio_ctx(ctx));
++        return -5;
++    }
++    state->exp_n_audio_ctx = params.audio_ctx;
++    bool encoded_at_zero = false;
++
+     // auto-detect language if not specified
+     if (params.language == nullptr || strlen(params.language) == 0 || strcmp(params.language, "auto") == 0 || params.detect_language) {
+         std::vector<float> probs(whisper_lang_max_id() + 1, 0.0f);
+@@ -7006,6 +7024,7 @@ int whisper_full_with_state(
+             return -3;
+         }
+         state->lang_id = lang_id;
++        encoded_at_zero = true;
+         params.language = whisper_lang_str(lang_id);
+ 
+         WHISPER_LOG_INFO("%s: auto-detected language: %s (p = %f)\n", __func__, params.language, probs[whisper_lang_id(params.language)]);
+@@ -7211,11 +7230,14 @@ int whisper_full_with_state(
+             }
+         }
+ 
+-        // encode audio features starting at offset seek
+-        if (!whisper_encode_internal(*ctx, *state, seek, params.n_threads, params.abort_callback, params.abort_callback_user_data)) {
+-            WHISPER_LOG_ERROR("%s: failed to encode\n", __func__);
+-            return -6;
++        // encode audio features starting at offset seek (reuse if auto-detect already encoded seek == 0)
++        if (!(encoded_at_zero && seek == 0)) {
++            if (!whisper_encode_internal(*ctx, *state, seek, params.n_threads, params.abort_callback, params.abort_callback_user_data)) {
++                WHISPER_LOG_ERROR("%s: failed to encode\n", __func__);
++                return -6;
++            }
+         }
++        encoded_at_zero = false;
+ 
+         // if there is a very short audio segment left to process, we remove any past prompt since it tends
+         // to confuse the decoder and often make it repeat or hallucinate stuff

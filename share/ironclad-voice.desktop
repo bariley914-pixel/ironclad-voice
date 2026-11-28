@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=IRONCLAD Voice
+Comment=Offline English/Spanish voice assistant (Super+Space to talk)
+Exec=@EXE@ run
+Icon=audio-input-microphone
+Terminal=false
+Categories=Utility;Accessibility;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5

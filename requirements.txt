@@ -1,0 +1,8 @@
+# Runtime Python deps, installed into ~/.local/share/ironclad-voice/venv by install.sh.
+# argostranslate itself is installed with --no-deps (we only use its tokenizers), which
+# avoids pulling torch/stanza/spacy (~1.5 GB) and stanza's runtime internet lookups.
+ctranslate2==4.9.0
+sentencepiece==0.2.3
+sacremoses==0.1.1
+piper-tts==1.8.0
+libzim==4.1.0

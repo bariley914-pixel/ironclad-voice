@@ -1,0 +1,22 @@
+en|Help me troubleshoot an issue with a blown head gasket
+en|can you help me figure out a problem with my car overheating
+en|how to purify water with bleach
+en|how to treat a snake bite
+en|how to tie a bowline knot
+en|what is an electrolytic capacitor used for
+en|how to control Dell Latitude 7414 fan speed
+en|calibration steps for Yokogawa differential pressure transmitter
+en|modbus register mapping for Allen Bradley PowerFlex 525 VFD
+en|symptoms and immediate antidote for organophosphate poisoning
+en|replacement part number for Latitude 7414 rubber corner bumpers
+en|refrigerant pressure chart for R410A at 95 degrees ambient
+en|how do I stop severe bleeding from a leg wound
+en|what causes a 3 phase motor to overheat
+es|cómo purificar agua con cloro
+es|cómo tratar una quemadura
+en|car cranks but won't start
+en|white smoke from exhaust on startup
+en|furnace ignites then shuts off after a few seconds
+en|water heater pilot light keeps going out
+en|GFCI outlet keeps tripping
+en|how to stop pump cavitation
