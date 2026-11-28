@@ -64,6 +64,12 @@ def run_app(background=False):
     return 0
 
 
+def _routed_search_installed():
+    """The routed kiwix search (kiwix.py) is an optional module; the public release leaves it out."""
+    import importlib.util
+    return importlib.util.find_spec("ironclad_voice.kiwix") is not None
+
+
 def selftest(cfg=None):
     from .app import build_components
     cfg = cfg or load_config()
@@ -87,10 +93,11 @@ def selftest(cfg=None):
     except ImportError:
         row("python3-tk", False, "sudo apt install python3-tk")
     zl = c["zims"]
-    row("library catalog.json", bool(zl.catalog), expand(cfg.get("catalog_path", "")) if zl.catalog
-        else "not found: see the README (catalog.json)")
-    row("kiwix-serve (routed search)", zl.retriever() is not None, cfg.get("kiwix_url", "") if zl.retriever()
-        else "systemctl --user start kiwix-serve")
+    if _routed_search_installed():
+        row("library catalog.json", bool(zl.catalog), expand(cfg.get("catalog_path", "")) if zl.catalog
+            else "not found: see the README (catalog.json)")
+        row("kiwix-serve (routed search)", zl.retriever() is not None, cfg.get("kiwix_url", "") if zl.retriever()
+            else "systemctl --user start kiwix-serve")
     try:
         import libzim  # noqa: F401
         row("libzim (fallback search)", True, f"{len(zl.zim_files())} .zim file(s) in library")

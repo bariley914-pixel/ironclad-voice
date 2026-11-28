@@ -3,8 +3,8 @@
 An offline English/Spanish voice assistant for a Dell Latitude 7414 Rugged Extreme (reference machine),
 Linux Mint 22.3 XFCE, i7-6600U 2C/4T, 32 GB RAM). It needs no network at runtime. The only socket it
 opens is a private Unix socket. It talks only to loopback services on this machine: Ollama on
-`127.0.0.1:11434`, and kiwix-serve (`127.0.0.1:8080`) and whisper-server (127.0.0.1, ports 8178-8199) when
-they are running. The code refuses any other host.
+`127.0.0.1:11434`, and whisper-server (127.0.0.1, ports 8178-8199) while it is running. The code refuses
+any other host.
 
 **Install:** follow [INSTALL-STEPS.md](INSTALL-STEPS.md) (numbered single commands), or run `./install.sh all`.
 Before the first use, pull the two Ollama models the defaults use: `ollama pull qwen2.5:1.5b` and
@@ -75,9 +75,7 @@ ironclad_voice/
   chat.py       Translate chat view model (no Tk, testable)
   tts.py        Piper (en_US-lessac-medium, es_MX-claude-high)
   ollama.py     loopback-only Ollama client
-  library.py    SQLite FTS5 + nomic-embed-text hybrid index; ZIM search (routed kiwix.py first, libzim fallback)
-  kiwix.py      topic-routed search over kiwix-serve (127.0.0.1:8080) + the zimgit PDF index, using
-                ~/OfflineLibrary/catalog.json (vendored copy of offline-ask's offline_library.py)
+  library.py    SQLite FTS5 + nomic-embed-text hybrid index; ZIM search with libzim
   modes.py      the four modes + command safety classifier
   gps.py        live NMEA GPS feed (IroncladGo RoadMate over USB serial), no pyserial
   phrases.py    built-in bilingual first-aid cards + set phrases

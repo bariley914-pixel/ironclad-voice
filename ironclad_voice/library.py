@@ -2,10 +2,10 @@
 
 * Local files in ~/OfflineLibrary (PDF via pdftotext, .txt/.md/.html) are chunked into
   a SQLite index with FTS5 keyword search plus nomic-embed-text vectors (via local Ollama).
-* Kiwix .zim files (Wikipedia, WikiMed, iFixit...): preferred path is the routed search in
-  kiwix.py (topic -> books from ~/OfflineLibrary/catalog.json, via the loopback kiwix-serve and
-  the PDF index of the zimgit books). Fallback: open each ZIM in place with libzim's
-  built-in full-text index; nothing is copied.
+* Kiwix .zim files (Wikipedia, WikiMed, iFixit...) are opened in place with libzim's built-in
+  full-text index; nothing is copied. An optional routed search (kiwix.py: topic -> books from
+  ~/OfflineLibrary/catalog.json, via a loopback kiwix-serve) is used first when that module is
+  installed; the public release does not include it.
 """
 import json
 import array
@@ -161,7 +161,7 @@ class LibraryIndex:
             return []
         out = []
         for p in sorted(self.root.rglob("*")):
-            # zim/ holds the Kiwix books (searched by kiwix-serve and the PDF index), and its
+            # zim/ holds the Kiwix books (searched with libzim, or by the optional routed search), and its
             # download logs are not knowledge: skip both, they made the index run for hours.
             rel = p.relative_to(self.root).parts
             if rel and rel[0] == "zim":

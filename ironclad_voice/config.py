@@ -46,8 +46,8 @@ DEFAULTS = {
     "gps_stale_s": 10,
     "index_path": DATA + "/library-index.sqlite",
     "emergency_zim_hints": ["wikimed", "mdwiki", "medicine", "first-aid", "firstaid"],
-    # Routed search through the local kiwix-serve (127.0.0.1 only) + catalog.json written by
-    # `offline-ask catalog`. If either is missing, the app falls back to opening ZIMs with libzim.
+    # Optional routed search through a local kiwix-serve (127.0.0.1 only), using a catalog.json made by
+    # a separate tool. Without the routed module or the catalog, ZIMs are opened with libzim.
     "kiwix_url": "http://127.0.0.1:8080",
     "kiwix_timeout": 1.5,
     "catalog_path": "~/OfflineLibrary/catalog.json",

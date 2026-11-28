@@ -28,7 +28,7 @@ and the install takes about **2.5 GB** of disk.
 
 If you open a new terminal after step 2, run `cd ~/Downloads/ironclad-voice` first.
 
-Field Tech and Emergency search the Kiwix books through the `kiwix-serve` service that is already running on 127.0.0.1:8080, using `~/OfflineLibrary/catalog.json` (medical questions go to WikiMed and the field-medicine books first). In step 10 the lines **library catalog.json** and **kiwix-serve (routed search)** should both say OK. If kiwix-serve is stopped, the app falls back to opening the ZIM files directly.
+Field Tech and Emergency search the ZIM files in `~/OfflineLibrary` directly (libzim), and the text and PDF index built by `ironclad-voice index` (medical questions go to WikiMed first when it is installed). In step 10 the lines **library folder** and **library index** should say OK. Routed search through a running kiwix-serve is not part of this release.
 
 ## Using it
 - **Super+Space** (Windows key + Space): start listening (beep and red bar). Press it again to stop, and it answers.

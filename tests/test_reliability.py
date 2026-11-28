@@ -3,7 +3,6 @@ import pytest
 
 from ironclad_voice.circuit import CircuitBreaker, CircuitOpenError
 from ironclad_voice.controller import Controller
-from ironclad_voice.kiwix import Kiwix
 from ironclad_voice.library import Passage
 from ironclad_voice.modes import CodingMode, FieldTechMode, Response
 from ironclad_voice.ollama import OllamaCircuitOpen, OllamaClient, OllamaError
@@ -95,7 +94,8 @@ def test_fieldtech_falls_back_instantly_when_circuit_open():
 
 
 def test_kiwix_circuit_breaker_trips_and_fast_fails():
-    k = Kiwix(base="http://127.0.0.1:8080", timeout=0.1)
+    kiwix = pytest.importorskip("ironclad_voice.kiwix")  # optional module, not in the public release
+    k = kiwix.Kiwix(base="http://127.0.0.1:8080", timeout=0.1)
     k.opener = FailingOpener()
 
     assert k.up() is False
