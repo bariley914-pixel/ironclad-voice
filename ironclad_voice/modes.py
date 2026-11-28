@@ -176,7 +176,6 @@ _STREAM_END = re.compile(r"[.!?][\"')\]]*(?:\s*\[\d+\])*(?=\s+[^\s\[])")
 
 # Your own notes in ~/OfflineLibrary (docs/, manuals/) are about this laptop and its gear. Search them when the
 # question mentions that gear or matches no library topic, so a car question never cites the Flipper guide.
-# Same rule as offline-ask (LOCAL_TERMS there).
 LOCAL_TERMS = re.compile(
     r"\b(ironclad|cyberdeck|7414|latitude|flipper|fan|fans|fingerprint|controlvault|sdr dashboard|cb dashboard|"
     r"matrix|offline-ask|ask-cmd|ollama|kiwix|my laptop|this laptop|sd card|dell)\b", re.I)

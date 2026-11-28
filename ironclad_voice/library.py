@@ -279,7 +279,7 @@ class ZimLibrary:
         self.catalog = self._load_catalog()
         self.last_info = {}
 
-    # -- catalog.json (written by `offline-ask catalog`)
+    # -- catalog.json (written by a separate catalog tool)
     def _load_catalog(self):
         if self._retriever is not None:
             return getattr(self._retriever, "catalog", {}) or {}
